@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorOS Studio — Premium Creator Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050510;
+            --bg-surface: #0a0a1a;
+            --bg-elevated: #0f0f24;
+            --glass-bg: rgba(18, 18, 40, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --glass-border-strong: rgba(255, 255, 255, 0.12);
+            --glass-highlight: rgba(255, 255, 255, 0.04);
+            --accent-purple: #8b5cf6;
+            --accent-blue: #4f8cf7;
+            --accent-cyan: #22d3ee;
+            --accent-pink: #ec4899;
+            --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #4f8cf7 40%, #22d3ee 100%);
+            --gradient-warm: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #4f8cf7 100%);
+            --gradient-subtle: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, rgba(79, 140, 247, 0.04) 50%, transparent 100%);
+            --text-primary: #f1f1f7;
+            --text-secondary: rgba(241, 241, 247, 0.72);
+            --text-tertiary: rgba(241, 241, 247, 0.45);
+            --shadow-glow-purple: 0 0 40px rgba(139, 92, 246, 0.25), 0 0 80px rgba(139, 92, 246, 0.1);
+            --shadow-glow-blue: 0 0 40px rgba(79, 140, 247, 0.25), 0 0 80px rgba(79, 140, 247, 0.1);
+            --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 92, 246, 0.3) transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+
+        /* ── Animated Background ── */
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.18;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+        .bg-orb--1 {
+            width: 600px;
+            height: 600px;
+            background: var(--accent-purple);
+            top: -10%;
+            left: -15%;
+            animation-delay: 0s;
+        }
+        .bg-orb--2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-blue);
+            top: 50%;
+            right: -12%;
+            animation-delay: -7s;
+            animation-duration: 24s;
+        }
+        .bg-orb--3 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-cyan);
+            bottom: -8%;
+            left: 30%;
+            animation-delay: -14s;
+            animation-duration: 22s;
+        }
+        .bg-orb--4 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-pink);
+            top: 30%;
+            left: 50%;
+            animation-delay: -3s;
+            animation-duration: 26s;
+        }
+        @keyframes orbFloat {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(60px, -40px) scale(1.15);
+            }
+            50% {
+                transform: translate(-30px, 50px) scale(0.9);
+            }
+            75% {
+                transform: translate(-50px, -30px) scale(1.1);
+            }
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        /* ── Loading Screen ── */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader__logo {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: loaderPulse 1.5s ease-in-out infinite;
+        }
+        .loader__bar {
+            width: 140px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loader__bar-fill {
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            animation: loaderBar 1.2s ease-in-out infinite;
+        }
+        @keyframes loaderPulse {
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(0.98);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+        }
+        @keyframes loaderBar {
+            0% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* ── Navigation ── */
+        .nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: calc(100% - 32px);
+            max-width: 1100px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+        }
+        .nav.scrolled {
+            background: rgba(14, 14, 30, 0.8);
+            border-color: var(--glass-border-strong);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+        .nav__logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .nav__logo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-purple);
+            box-shadow: 0 0 12px var(--accent-purple);
+            animation: logoDotPulse 2s ease-in-out infinite;
+        }
+        @keyframes logoDotPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 8px var(--accent-purple);
+            }
+            50% {
+                box-shadow: 0 0 20px var(--accent-cyan), 0 0 32px var(--accent-purple);
+            }
+        }
+        .nav__links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            align-items: center;
+        }
+        .nav__links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 9px 18px;
+            border-radius: 30px;
+            transition: var(--transition-fast);
+            position: relative;
+            letter-spacing: 0.01em;
+        }
+        .nav__links a:hover,
+        .nav__links a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .nav__links a.cta-nav {
+            background: var(--gradient-primary);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+        .nav__links a.cta-nav:hover {
+            box-shadow: 0 6px 28px rgba(139, 92, 246, 0.5);
+            transform: translateY(-1px);
+        }
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+        .nav__hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: var(--transition-fast);
+        }
+        .nav__hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav__hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav__hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 998;
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        .mobile-menu a:hover {
+            color: var(--accent-cyan);
+        }
+        .mobile-menu a.cta-mobile {
+            background: var(--gradient-primary);
+            padding: 14px 32px;
+            border-radius: 40px;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        /* ── Sections ── */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section--hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+            text-align: center;
+        }
+        .section--stats {
+            padding: 40px 20px 60px;
+        }
+        .section--services {
+            padding-top: 60px;
+        }
+        .section--plans {
+            padding-top: 60px;
+            padding-bottom: 120px;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            position: relative;
+            z-index: 1;
+        }
+        .hero__badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.03em;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.7s ease forwards;
+        }
+        .hero__badge span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        .hero__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.7s ease 0.1s forwards;
+            opacity: 0;
+        }
+        .hero__title-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero__subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 36px;
+            font-weight: 400;
+            animation: fadeInUp 0.7s ease 0.2s forwards;
+            opacity: 0;
+        }
+        .hero__buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.7s ease 0.3s forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.01em;
+            position: relative;
+            overflow: hidden;
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+        .btn--primary {
+            background: var(--gradient-primary);
+            color: #fff;
+            box-shadow: 0 6px 28px rgba(139, 92, 246, 0.35);
+        }
+        .btn--primary:hover {
+            box-shadow: 0 10px 38px rgba(139, 92, 246, 0.55);
+            transform: translateY(-2px);
+        }
+        .btn--outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid var(--glass-border-strong);
+        }
+        .btn--outline:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        .btn--glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+        }
+        .btn--glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--glass-border-strong);
+            transform: translateY(-2px);
+        }
+
+        /* ── Stats ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 28px 16px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-smooth);
+        }
+        .stat-card:hover {
+            border-color: var(--glass-border-strong);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+        .stat-card__number {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-card__label {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── Section Headers ── */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header__label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+        }
+        .section-header__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .section-header__title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ── Service Block ── */
+        .service-block {
+            margin-bottom: 60px;
+            padding: 36px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            transition: var(--transition-smooth);
+        }
+        .service-block:hover {
+            border-color: var(--glass-border-strong);
+            box-shadow: var(--shadow-card);
+        }
+        .service-block__title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        .service-block__subtitle {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-bottom: 24px;
+        }
+        .pricing-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            border-color: var(--glass-border-strong);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .pricing-card--featured {
+            border-color: rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.06);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.12);
+        }
+        .pricing-card--featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 5px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .pricing-card__tier {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+        .pricing-card__price {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 14px;
+        }
+        .pricing-card__price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-tertiary);
+        }
+        .pricing-card__features {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 16px;
+        }
+        .pricing-card__features li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .pricing-card__features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+        }
+        .pricing-card__contact {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-align: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--glass-border);
+            line-height: 1.8;
+        }
+        .pricing-card__contact strong {
+            color: var(--text-secondary);
+        }
+        .service-contact {
+            margin-top: 18px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 2;
+        }
+        .service-contact a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+        .service-contact a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* ── Plans ── */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+        .plan-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--glass-border-strong);
+            box-shadow: var(--shadow-card);
+        }
+        .plan-card--featured {
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(139, 92, 246, 0.07);
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.18);
+            transform: scale(1.03);
+            z-index: 2;
+        }
+        .plan-card--featured:hover {
+            transform: scale(1.03) translateY(-8px);
+        }
+        .plan-card__badge {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            align-self: center;
+        }
+        .plan-card__name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .plan-card__price {
+            font-family: var(--font-heading);
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .plan-card__features {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .plan-card__features li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 7px 0;
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .plan-card__features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(5, 5, 16, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .footer__brand {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .footer__contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .footer__contact a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        .footer__contact a:hover {
+            color: var(--accent-cyan);
+        }
+        .footer__copy {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(5, 5, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal {
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 100px rgba(139, 92, 246, 0.15);
+            animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal__close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal__close:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .modal__title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .modal__subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        .modal__cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .modal-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: #fff;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .modal-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--glass-border-strong);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-card);
+        }
+        .modal-card__icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .modal-card__icon--instagram {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        .modal-card__icon--email {
+            background: linear-gradient(135deg, #4f8cf7, #8b5cf6);
+        }
+        .modal-card__icon--phone {
+            background: linear-gradient(135deg, #22d3ee, #10b981);
+        }
+        .modal-card__text strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+        .modal-card__text span {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ── Canvas Particles ── */
+        #particlesCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* ── Reveal Animations ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .pricing-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pricing-row .pricing-card:nth-child(3) {
+                grid-column: 1 / -1;
+                max-width: 400px;
+                justify-self: center;
+                width: 100%;
+            }
+            .plans-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .plans-grid .plan-card:nth-child(3) {
+                grid-column: 1 / -1;
+                max-width: 400px;
+                justify-self: center;
+                width: 100%;
+            }
+            .plan-card--featured {
+                transform: scale(1);
+            }
+            .plan-card--featured:hover {
+                transform: scale(1) translateY(-8px);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav__links {
+                display: none;
+            }
+            .nav__hamburger {
+                display: flex;
+            }
+            .pricing-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .pricing-row .pricing-card:nth-child(3) {
+                grid-column: auto;
+                max-width: none;
+            }
+            .plans-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .plans-grid .plan-card:nth-child(3) {
+                grid-column: auto;
+                max-width: none;
+            }
+            .plan-card--featured {
+                transform: scale(1);
+            }
+            .plan-card--featured:hover {
+                transform: scale(1) translateY(-8px);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .section {
+                padding: 60px 14px;
+            }
+            .section--hero {
+                padding-top: 100px;
+                min-height: auto;
+                padding-bottom: 50px;
+            }
+            .hero__title {
+                font-size: 2.2rem;
+            }
+            .modal {
+                padding: 28px 18px;
+            }
+            .footer__contact {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-card {
+                padding: 18px 10px;
+            }
+            .stat-card__number {
+                font-size: 1.6rem;
+            }
+            .stat-card__label {
+                font-size: 0.72rem;
+            }
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+            .hero__buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .hero__buttons .btn {
+                width: 100%;
+                justify-content: center;
+                max-width: 280px;
+            }
+            .pricing-card {
+                padding: 18px 14px;
+            }
+            .pricing-card__price {
+                font-size: 1.6rem;
+            }
+            .service-block {
+                padding: 20px 14px;
+            }
+            .plan-card {
+                padding: 24px 16px;
+            }
+            .plan-card__price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader__logo">CreatorOS Studio</div>
+        <div class="loader__bar">
+            <div class="loader__bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-orbs">
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+        <div class="bg-orb bg-orb--4"></div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <a href="#home" class="nav__logo">
+            <span class="nav__logo-dot"></span> CreatorOS
+        </a>
+        <ul class="nav__links" id="navLinks">
+            <li><a href="#home" class="active" data-nav="home">Home</a></li>
+            <li><a href="#services" data-nav="services">Services</a></li>
+            <li><a href="#plans" data-nav="plans">Plans</a></li>
+            <li><a href="#" class="cta-nav" id="navContactBtn">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" data-mobile-link>Home</a>
+        <a href="#services" data-mobile-link>Services</a>
+        <a href="#plans" data-mobile-link>Plans</a>
+        <a href="#" class="cta-mobile" id="mobileContactBtn">Contact Us</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="section section--hero" id="home">
+            <canvas id="particlesCanvas"></canvas>
+            <div class="hero">
+                <div class="hero__badge">🚀 <span>Premium</span> Creator Agency</div>
+                <h1 class="hero__title">
+                    We Help Creators<br>
+                    Look <span class="hero__title-gradient">Premium</span> &<br>
+                    Grow <span class="hero__title-gradient">Faster</span>
+                </h1>
+                <p class="hero__subtitle">
+                    High-converting visuals engineered for creators who demand excellence. Thumbnails, edits, and designs that command attention.
+                </p>
+                <div class="hero__buttons">
+                    <button class="btn btn--primary" id="heroContactBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Contact Us
+                    </button>
+                    <a href="#services" class="btn btn--outline">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section section--stats reveal" id="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card__number" data-count="200">0</div>
+                    <div class="stat-card__label">Clients Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__number" data-count="500">0</div>
+                    <div class="stat-card__label">Projects Delivered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__number" data-count="98">0</div>
+                    <div class="stat-card__label">% Satisfaction Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__number" data-count="24">0</div>
+                    <div class="stat-card__label">Hr Avg. Turnaround</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section section--services" id="services">
+            <div class="section-header reveal">
+                <div class="section-header__label">Our Expertise</div>
+                <h2 class="section-header__title">Premium <span>Services</span> for Creators</h2>
+            </div>
+
+            <!-- Service 1: YouTube Thumbnail Design -->
+            <div class="service-block reveal">
+                <h3 class="service-block__title">🎬 YouTube Thumbnail Design</h3>
+                <p class="service-block__subtitle">Scroll-stopping thumbnails that boost your CTR</p>
+                <div class="pricing-row">
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Basic</div>
+                        <div class="pricing-card__price">₹299</div>
+                        <ul class="pricing-card__features">
+                            <li>1 Thumbnail</li>
+                            <li>2 Thumbnail Styles</li>
+                            <li>2 Revisions</li>
+                            <li>48 Hour Delivery</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card pricing-card--featured">
+                        <div class="pricing-card__tier">Advanced</div>
+                        <div class="pricing-card__price">₹599</div>
+                        <ul class="pricing-card__features">
+                            <li>1 Thumbnail</li>
+                            <li>4 Styles</li>
+                            <li>4 Revisions</li>
+                            <li>CTR Optimization</li>
+                            <li>Source File</li>
+                            <li>24 Hour Delivery</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Premium</div>
+                        <div class="pricing-card__price">₹999</div>
+                        <ul class="pricing-card__features">
+                            <li>Unlimited Styles</li>
+                            <li>Unlimited Revisions</li>
+                            <li>CTR Optimization</li>
+                            <li>Source File</li>
+                            <li>Priority Support</li>
+                            <li>12 Hour Delivery</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-contact">
+                    <strong>Contact us for this service:</strong><br>
+                    📧 <a href="mailto:srivastavasankalp480@gmail.com">srivastavasankalp480@gmail.com</a> &nbsp;|&nbsp;
+                    📞 <a href="tel:9305823125">9305823125</a>
+                </div>
+            </div>
+
+            <!-- Service 2: Video Editing -->
+            <div class="service-block reveal">
+                <h3 class="service-block__title">🎥 Video Editing</h3>
+                <p class="service-block__subtitle">Cinematic edits that captivate your audience</p>
+                <div class="pricing-row">
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Basic</div>
+                        <div class="pricing-card__price">₹499</div>
+                        <ul class="pricing-card__features">
+                            <li>Up to 30 Seconds</li>
+                            <li>Basic Captions</li>
+                            <li>Basic Transitions</li>
+                            <li>2 Revisions</li>
+                            <li>72 Hour Delivery</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card pricing-card--featured">
+                        <div class="pricing-card__tier">Advanced</div>
+                        <div class="pricing-card__price">₹999</div>
+                        <ul class="pricing-card__features">
+                            <li>Up to 60 Seconds</li>
+                            <li>Advanced Captions</li>
+                            <li>Sound Effects</li>
+                            <li>Motion Graphics</li>
+                            <li>3 Revisions</li>
+                            <li>48 Hour Delivery</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Premium</div>
+                        <div class="pricing-card__price">₹1999</div>
+                        <ul class="pricing-card__features">
+                            <li>Up to 90 Seconds</li>
+                            <li>Premium Captions</li>
+                            <li>Premium Effects</li>
+                            <li>Full Motion Graphics</li>
+                            <li>Unlimited Revisions</li>
+                            <li>24 Hour Delivery</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-contact">
+                    <strong>Contact us for this service:</strong><br>
+                    📧 <a href="mailto:srivastavasankalp480@gmail.com">srivastavasankalp480@gmail.com</a> &nbsp;|&nbsp;
+                    📞 <a href="tel:9305823125">9305823125</a>
+                </div>
+            </div>
+
+            <!-- Service 3: Instagram Reel Covers -->
+            <div class="service-block reveal">
+                <h3 class="service-block__title">📸 Instagram Reel Covers</h3>
+                <p class="service-block__subtitle">Eye-catching covers that make your grid stand out</p>
+                <div class="pricing-row">
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Basic</div>
+                        <div class="pricing-card__price">₹149</div>
+                        <ul class="pricing-card__features">
+                            <li>1 Cover</li>
+                            <li>2 Design Styles</li>
+                            <li>2 Revisions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card pricing-card--featured">
+                        <div class="pricing-card__tier">Advanced</div>
+                        <div class="pricing-card__price">₹299</div>
+                        <ul class="pricing-card__features">
+                            <li>3 Covers</li>
+                            <li>4 Styles</li>
+                            <li>Custom Branding</li>
+                            <li>3 Revisions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Premium</div>
+                        <div class="pricing-card__price">₹499</div>
+                        <ul class="pricing-card__features">
+                            <li>5 Covers</li>
+                            <li>Unlimited Styles</li>
+                            <li>Source File</li>
+                            <li>Unlimited Revisions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-contact">
+                    <strong>Contact us for this service:</strong><br>
+                    📧 <a href="mailto:srivastavasankalp480@gmail.com">srivastavasankalp480@gmail.com</a> &nbsp;|&nbsp;
+                    📞 <a href="tel:9305823125">9305823125</a>
+                </div>
+            </div>
+
+            <!-- Service 4: YouTube End Screens & Banners -->
+            <div class="service-block reveal">
+                <h3 class="service-block__title">🖼️ YouTube End Screens & Banners</h3>
+                <p class="service-block__subtitle">Complete channel branding for a professional look</p>
+                <div class="pricing-row">
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Basic</div>
+                        <div class="pricing-card__price">₹499</div>
+                        <ul class="pricing-card__features">
+                            <li>Banner Design</li>
+                            <li>1 End Screen</li>
+                            <li>2 Revisions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card pricing-card--featured">
+                        <div class="pricing-card__tier">Advanced</div>
+                        <div class="pricing-card__price">₹899</div>
+                        <ul class="pricing-card__features">
+                            <li>Banner Design</li>
+                            <li>2 End Screens</li>
+                            <li>Source File</li>
+                            <li>4 Revisions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Premium</div>
+                        <div class="pricing-card__price">₹1499</div>
+                        <ul class="pricing-card__features">
+                            <li>Banner Design</li>
+                            <li>3 End Screens</li>
+                            <li>Unlimited Revisions</li>
+                            <li>Source File</li>
+                            <li>Priority Support</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-contact">
+                    <strong>Contact us for this service:</strong><br>
+                    📧 <a href="mailto:srivastavasankalp480@gmail.com">srivastavasankalp480@gmail.com</a> &nbsp;|&nbsp;
+                    📞 <a href="tel:9305823125">9305823125</a>
+                </div>
+            </div>
+
+            <!-- Service 5: Profile Optimization + Title & Hook Writing -->
+            <div class="service-block reveal">
+                <h3 class="service-block__title">📝 Profile Optimization + Title & Hook Writing</h3>
+                <p class="service-block__subtitle">Data-driven titles and hooks that maximize engagement</p>
+                <div class="pricing-row">
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Basic</div>
+                        <div class="pricing-card__price">₹399</div>
+                        <ul class="pricing-card__features">
+                            <li>Profile Optimization</li>
+                            <li>Basic Audit</li>
+                            <li>5 Titles/Hooks</li>
+                            <li>2 Revisions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card pricing-card--featured">
+                        <div class="pricing-card__tier">Advanced</div>
+                        <div class="pricing-card__price">₹799</div>
+                        <ul class="pricing-card__features">
+                            <li>Detailed Audit</li>
+                            <li>15 Titles/Hooks</li>
+                            <li>Competitor Analysis</li>
+                            <li>3 Revisions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-card__tier">Premium</div>
+                        <div class="pricing-card__price">₹1499</div>
+                        <ul class="pricing-card__features">
+                            <li>Premium Audit</li>
+                            <li>30 Titles/Hooks</li>
+                            <li>Growth Suggestions</li>
+                            <li>Competitor Analysis</li>
+                            <li>Unlimited Revisions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-contact">
+                    <strong>Contact us for this service:</strong><br>
+                    📧 <a href="mailto:srivastavasankalp480@gmail.com">srivastavasankalp480@gmail.com</a> &nbsp;|&nbsp;
+                    📞 <a href="tel:9305823125">9305823125</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section class="section section--plans" id="plans">
+            <div class="section-header reveal">
+                <div class="section-header__label">Bundles</div>
+                <h2 class="section-header__title">All-in-One <span>Creator Plans</span></h2>
+            </div>
+            <div class="plans-grid">
+                <div class="plan-card reveal reveal-delay-1">
+                    <div class="plan-card__name">Creator Starter</div>
+                    <div class="plan-card__price">₹1499</div>
+                    <ul class="plan-card__features">
+                        <li>2 YouTube Thumbnails</li>
+                        <li>2 Reel Covers</li>
+                        <li>5 Titles and Hooks</li>
+                    </ul>
+                    <a href="#" class="btn btn--outline open-contact-modal" style="width:100%;justify-content:center;">Get Started</a>
+                </div>
+                <div class="plan-card plan-card--featured reveal reveal-delay-2">
+                    <span class="plan-card__badge">🔥 MOST POPULAR</span>
+                    <div class="plan-card__name">Creator Growth</div>
+                    <div class="plan-card__price">₹3499</div>
+                    <ul class="plan-card__features">
+                        <li>4 Thumbnails</li>
+                        <li>2 Edited Reels</li>
+                        <li>Banner + End Screen</li>
+                        <li>15 Titles and Hooks</li>
+                    </ul>
+                    <a href="#" class="btn btn--primary open-contact-modal" style="width:100%;justify-content:center;">Get Started</a>
+                </div>
+                <div class="plan-card reveal reveal-delay-3">
+                    <div class="plan-card__name">Creator Pro</div>
+                    <div class="plan-card__price">₹6999</div>
+                    <ul class="plan-card__features">
+                        <li>8 Thumbnails</li>
+                        <li>4 Edited Reels</li>
+                        <li>5 Reel Covers</li>
+                        <li>Banner + End Screens</li>
+                        <li>Profile Optimization</li>
+                        <li>30 Titles and Hooks</li>
+                    </ul>
+                    <a href="#" class="btn btn--outline open-contact-modal" style="width:100%;justify-content:center;">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__brand">CreatorOS Studio</div>
+        <div class="footer__contact">
+            <span>📷 Instagram: <a href="https://instagram.com/sankalpps" target="_blank" rel="noopener">@sankalpps</a></span>
+            <span>📧 <a href="mailto:srivastavasankalp480@gmail.com">srivastavasankalp480@gmail.com</a></span>
+            <span>📞 <a href="tel:9305823125">9305823125</a></span>
+        </div>
+        <p class="footer__copy">© 2026 CreatorOS Studio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal">
+            <button class="modal__close" id="modalClose">✕</button>
+            <h2 class="modal__title">Let's Work Together</h2>
+            <p class="modal__subtitle">Place your orders through Instagram DM, Email or WhatsApp.</p>
+            <div class="modal__cards">
+                <a href="https://instagram.com/sankalpps" target="_blank" rel="noopener" class="modal-card">
+                    <div class="modal-card__icon modal-card__icon--instagram">📷</div>
+                    <div class="modal-card__text">
+                        <strong>Instagram DM</strong>
+                        <span>@sankalpps</span>
+                    </div>
+                </a>
+                <a href="mailto:srivastavasankalp480@gmail.com" class="modal-card">
+                    <div class="modal-card__icon modal-card__icon--email">✉️</div>
+                    <div class="modal-card__text">
+                        <strong>Email</strong>
+                        <span>srivastavasankalp480@gmail.com</span>
+                    </div>
+                </a>
+                <a href="tel:9305823125" class="modal-card">
+                    <div class="modal-card__icon modal-card__icon--phone">📞</div>
+                    <div class="modal-card__text">
+                        <strong>Call / WhatsApp</strong>
+                        <span>9305823125</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ── Loading Screen ──
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 800);
+            });
+            // Fallback if load event already fired
+            if (document.readyState === 'complete') {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 600);
+            }
+
+            // ── DOM Elements ──
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const contactModal = document.getElementById('contactModal');
+            const modalClose = document.getElementById('modalClose');
+            const navContactBtn = document.getElementById('navContactBtn');
+            const mobileContactBtn = document.getElementById('mobileContactBtn');
+            const heroContactBtn = document.getElementById('heroContactBtn');
+            const navLinks = document.getElementById('navLinks');
+            const allNavAnchors = navLinks.querySelectorAll('a[data-nav]');
+            const mobileLinks = mobileMenu.querySelectorAll('a[data-mobile-link]');
+            const openContactModalBtns = document.querySelectorAll('.open-contact-modal');
+
+            // ── Navbar Scroll Effect ──
+            function updateNavScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', updateNavScroll, { passive: true });
+            updateNavScroll();
+
+            // ── Active Nav Link ──
+            function updateActiveNav() {
+                const sections = ['home', 'services', 'plans'];
+                let current = 'home';
+                const scrollPos = window.scrollY + 120;
+                sections.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && el.offsetTop <= scrollPos) {
+                        current = id;
+                    }
+                });
+                allNavAnchors.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('data-nav') === current) {
+                        a.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+
+            // ── Mobile Menu Toggle ──
+            function openMobileMenu() {
+                mobileMenu.classList.add('active');
+                hamburger.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            hamburger.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            });
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    closeMobileMenu();
+                    const targetId = link.getAttribute('href');
+                    if (targetId && targetId.startsWith('#')) {
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            setTimeout(() => {
+                                target.scrollIntoView({ behavior: 'smooth' });
+                            }, 300);
+                        }
+                    }
+                });
+            });
+
+            // ── Contact Modal ──
+            function openContactModal() {
+                contactModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                closeMobileMenu();
+            }
+
+            function closeContactModalFn() {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            [navContactBtn, mobileContactBtn, heroContactBtn].forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        openContactModal();
+                    });
+                }
+            });
+            openContactModalBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openContactModal();
+                });
+            });
+            modalClose.addEventListener('click', closeContactModalFn);
+            contactModal.addEventListener('click', (e) => {
+                if (e.target === contactModal) {
+                    closeContactModalFn();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                    closeContactModalFn();
+                }
+            });
+
+            // ── Smooth Scroll for Nav Anchors ──
+            allNavAnchors.forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId.startsWith('#')) {
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // ── Scroll Reveal ──
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // ── Animated Counters ──
+            const statCards = document.querySelectorAll('.stat-card__number');
+            let countersAnimated = false;
+            const counterObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    statCards.forEach(card => {
+                        const target = parseInt(card.getAttribute('data-count'));
+                        const suffix = target === 98 ? '%' : target === 24 ? '' : '+';
+                        const duration = 1800;
+                        const startTime = performance.now();
+
+                        function updateCounter(timestamp) {
+                            const elapsed = timestamp - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            const current = Math.round(eased * target);
+                            card.textContent = current + suffix;
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                card.textContent = target + suffix;
+                            }
+                        }
+                        requestAnimationFrame(updateCounter);
+                    });
+                    counterObserver.unobserve(entries[0].target);
+                }
+            }, { threshold: 0.5 });
+            const statsSection = document.getElementById('stats');
+            if (statsSection) counterObserver.observe(statsSection);
+
+            // ── Particles Canvas ──
+            const canvas = document.getElementById('particlesCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+                const particleCount = 70;
+                let animationId;
+
+                function resizeCanvas() {
+                    const section = canvas.parentElement;
+                    canvas.width = section.offsetWidth;
+                    canvas.height = section.offsetHeight;
+                }
+
+                function createParticles() {
+                    particles = [];
+                    for (let i = 0; i < particleCount; i++) {
+                        particles.push({
+                            x: Math.random() * canvas.width,
+                            y: Math.random() * canvas.height,
+                            r: Math.random() * 1.8 + 0.5,
+                            vx: (Math.random() - 0.5) * 0.35,
+                            vy: (Math.random() - 0.5) * 0.35,
+                            alpha: Math.random() * 0.5 + 0.2,
+                        });
+                    }
+                }
+
+                function drawParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach((p, i) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.x < -20) p.x = canvas.width + 20;
+                        if (p.x > canvas.width + 20) p.x = -20;
+                        if (p.y < -20) p.y = canvas.height + 20;
+                        if (p.y > canvas.height + 20) p.y = -20;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(180,200,255,${p.alpha})`;
+                        ctx.fill();
+                        // Connect nearby particles
+                        for (let j = i + 1; j < particles.length; j++) {
+                            const dx = p.x - particles[j].x;
+                            const dy = p.y - particles[j].y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < 90) {
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(particles[j].x, particles[j].y);
+                                ctx.strokeStyle = `rgba(180,200,255,${0.06 * (1 - dist / 90)})`;
+                                ctx.lineWidth = 0.5;
+                                ctx.stroke();
+                            }
+                        }
+                    });
+                    animationId = requestAnimationFrame(drawParticles);
+                }
+
+                function initParticles() {
+                    resizeCanvas();
+                    createParticles();
+                    if (animationId) cancelAnimationFrame(animationId);
+                    drawParticles();
+                }
+                initParticles();
+                window.addEventListener('resize', () => {
+                    resizeCanvas();
+                    createParticles();
+                });
+            }
+
+            // ── Handle initial hash navigation ──
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }, 900);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
